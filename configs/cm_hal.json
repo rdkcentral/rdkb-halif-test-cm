@@ -1,0 +1,273 @@
+{
+  "profile_name": "cm_dynamic",
+  "download_fixture": {
+    "url": "https://rdkbuilds.duckdns.org/builds/",
+    "filename": "SCER11BEL_DEV_stable2_20261130132957sdy.bin"
+  },
+  "reboot_recovery": {
+    "settle_seconds": 5,
+    "timeout_seconds": 300,
+    "poll_interval_seconds": 5
+  },
+  "factory_reset_recovery": {
+    "host_command": "",
+    "dut_command": "",
+    "command_timeout_seconds": 60,
+    "backend_grace_seconds": 30
+  },
+  "docsis_getCMStatus": {
+    "columns": ["cm_status", "buffer_size"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"cm_status": "DEFAULT", "buffer_size": 40}},
+        {"Case_ID": 2, "parameters": {"cm_status": "DEFAULT", "buffer_size": "DEFAULT"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"cm_status": "NULL", "buffer_size": "DEFAULT"}},
+        {"Case_ID": 2, "parameters": {"cm_status": "DEFAULT", "buffer_size": 5}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "docsis_GetUsStatus": {
+    "columns": ["index", "pinfo"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"index": 0, "pinfo": "DEFAULT"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"index": 0, "pinfo": "NULL"}},
+        {"Case_ID": 2, "parameters": {"index": 65535, "pinfo": "DEFAULT"}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "docsis_GetMddIpModeOverride": {
+    "columns": ["pValue", "buffer_size"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"pValue": "DEFAULT", "buffer_size": "DEFAULT"}},
+        {"Case_ID": 2, "parameters": {"pValue": "DEFAULT", "buffer_size": 64}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"pValue": "NULL", "buffer_size": "DEFAULT"}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "docsis_SetMddIpModeOverride": {
+    "columns": ["value"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"value": "ipv4Only"}},
+        {"Case_ID": 2, "parameters": {"value": "ipv6Only"}},
+        {"Case_ID": 3, "parameters": {"value": "honorMdd"}},
+        {"Case_ID": 4, "parameters": {"value": ""}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"value": "APM"}},
+        {"Case_ID": 2, "parameters": {"value": "DualStack"}},
+        {"Case_ID": 3, "parameters": {"value": "RandomString"}},
+        {"Case_ID": 4, "parameters": {"value": null}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "docsis_SetUSChannelId": {
+    "columns": ["index"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"index": 0}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"index": -1}},
+        {"Case_ID": 2, "parameters": {"index": 256}}
+      ],
+      "expected_status": 0
+    }
+  },
+  "docsis_SetStartFreq": {
+    "columns": ["value"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"value": "CURRENT"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [],
+      "expected_status": 0
+    }
+  },
+  "docsis_GetDocsisEventLogItems": {
+    "columns": ["entryArray", "len"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"entryArray": "DEFAULT", "len": 100}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"entryArray": "NULL", "len": 1}},
+        {"Case_ID": 2, "parameters": {"entryArray": "DEFAULT", "len": 0}},
+        {"Case_ID": 3, "parameters": {"entryArray": "DEFAULT", "len": -1}}
+      ],
+      "expected_status": 0
+    }
+  },
+  "cm_hal_GetCPEList": {
+    "columns": ["lan_mode", "pointer"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"lan_mode": "router", "pointer": "DEFAULT"}},
+        {"Case_ID": 2, "parameters": {"lan_mode": "bridge", "pointer": "DEFAULT"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"lan_mode": "router", "pointer": "NULL"}},
+        {"Case_ID": 2, "parameters": {"lan_mode": "router", "pointer": "NULL_InstanceNum"}},
+        {"Case_ID": 3, "parameters": {"lan_mode": "router", "pointer": "NULL_LanMode"}},
+        {"Case_ID": 4, "parameters": {"lan_mode": "@repeat:m:101", "pointer": "DEFAULT"}},
+        {"Case_ID": 5, "parameters": {"lan_mode": "wireless", "pointer": "DEFAULT"}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "cm_hal_GetMarket": {
+    "columns": ["market", "buffer_size"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"market": "DEFAULT", "buffer_size": 100}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"market": "NULL", "buffer_size": "DEFAULT"}},
+        {"Case_ID": 2, "parameters": {"market": "DEFAULT", "buffer_size": 99}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "cm_hal_Set_HTTP_Download_Url": {
+    "columns": ["url", "filename"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"url": "https://ci.xconfds.coast.xcal.tv/featureControl/getSettings", "filename": "CGM4331COM_DEV_23Q3_sprint_20230817053130sdy_GRT"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"url": null, "filename": "CGM4331COM_DEV_23Q3_sprint_20230817053130sdy_GRT"}},
+        {"Case_ID": 2, "parameters": {"url": "https://ci.xconfds.coast.xcal.tv/featureControl/getSettings", "filename": null}},
+        {"Case_ID": 3, "parameters": {"url": "", "filename": "CGM4331COM_DEV_23Q3_sprint_20230817053130sdy_GRT"}},
+        {"Case_ID": 4, "parameters": {"url": "https://ci.xconfds.coast.xcal.tv/featureControl/getSettings", "filename": ""}},
+        {"Case_ID": 5, "parameters": {"url": "@repeat:u:200", "filename": "CGM4331COM_DEV_23Q3_sprint_20230817053130sdy_GRT"}},
+        {"Case_ID": 6, "parameters": {"url": "https://ci.xconfds.coast.xcal.tv/featureControl/getSettings", "filename": "@repeat:f:200"}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "cm_hal_Get_HTTP_Download_Url": {
+    "columns": ["pHttpUrl", "pfilename"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"pHttpUrl": "DEFAULT", "pfilename": "DEFAULT"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"pHttpUrl": "NULL", "pfilename": "DEFAULT"}},
+        {"Case_ID": 2, "parameters": {"pHttpUrl": "DEFAULT", "pfilename": "NULL"}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "cm_hal_FWupdateAndFactoryReset": {
+    "columns": ["url", "image_name"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"url": "https://rdkbuilds.duckdns.org/builds/", "image_name": "SCER11BEL_DEV_stable2_20261130132957sdy.bin"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"url": null, "image_name": "SCER11BEL_DEV_stable2_20261130132957sdy.bin"}},
+        {"Case_ID": 2, "parameters": {"url": "https://rdkbuilds.duckdns.org/builds/", "image_name": null}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "cm_hal_HTTP_LED_Flash": {
+    "columns": ["led_flash"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"led_flash": 1}},
+        {"Case_ID": 2, "parameters": {"led_flash": 0}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [],
+      "expected_status": -1
+    }
+  },
+  "cm_hal_snmpv3_kickstart_initialize": {
+    "columns": ["pKickstart_Table", "rows", "null_row", "name_buffer", "name_length"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"pKickstart_Table": "DEFAULT", "rows": 1, "null_row": "DEFAULT", "name_buffer": "DEFAULT", "name_length": "DEFAULT"}},
+        {"Case_ID": 2, "parameters": {"pKickstart_Table": "DEFAULT", "rows": 2, "null_row": "DEFAULT", "name_buffer": "DEFAULT", "name_length": "DEFAULT"}},
+        {"Case_ID": 3, "parameters": {"pKickstart_Table": "DEFAULT", "rows": 3, "null_row": "DEFAULT", "name_buffer": "DEFAULT", "name_length": "DEFAULT"}},
+        {"Case_ID": 4, "parameters": {"pKickstart_Table": "DEFAULT", "rows": 4, "null_row": "DEFAULT", "name_buffer": "DEFAULT", "name_length": "DEFAULT"}},
+        {"Case_ID": 5, "parameters": {"pKickstart_Table": "DEFAULT", "rows": 5, "null_row": "DEFAULT", "name_buffer": "DEFAULT", "name_length": "DEFAULT"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"pKickstart_Table": "NULL", "rows": "DEFAULT", "null_row": "DEFAULT", "name_buffer": "DEFAULT", "name_length": "DEFAULT"}},
+        {"Case_ID": 2, "parameters": {"pKickstart_Table": "DEFAULT", "rows": 6, "null_row": "DEFAULT", "name_buffer": "DEFAULT", "name_length": "DEFAULT"}},
+        {"Case_ID": 3, "parameters": {"pKickstart_Table": "DEFAULT", "rows": 0, "null_row": "DEFAULT", "name_buffer": "DEFAULT", "name_length": "DEFAULT"}},
+        {"Case_ID": 4, "parameters": {"pKickstart_Table": "DEFAULT", "rows": 1, "null_row": 0, "name_buffer": "DEFAULT", "name_length": "DEFAULT"}},
+        {"Case_ID": 5, "parameters": {"pKickstart_Table": "DEFAULT", "rows": "DEFAULT", "null_row": "DEFAULT", "name_buffer": "NULL", "name_length": "DEFAULT"}},
+        {"Case_ID": 6, "parameters": {"pKickstart_Table": "DEFAULT", "rows": "DEFAULT", "null_row": "DEFAULT", "name_buffer": "DEFAULT", "name_length": 0}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "cm_hal_set_ReinitMacThreshold": {
+    "columns": ["value"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"value": 1}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [],
+      "expected_status": -1
+    }
+  }
+}
